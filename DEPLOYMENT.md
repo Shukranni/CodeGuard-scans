@@ -97,14 +97,18 @@ blueprint means “prompt me in the dashboard”):
 | `OPENROUTER_API_KEY` | optional | for the AI explanations (server-side only) |
 | `AWS_STORAGE_BUCKET_NAME`<br>`AWS_ACCESS_KEY_ID`<br>`AWS_SECRET_ACCESS_KEY`<br>`AWS_S3_ENDPOINT_URL` | **yes** | S3-compatible bucket for uploaded archives (see §4); required because Render's local filesystem is ephemeral |
 
-Then open **codeguard-web → Environment** and set:
+The Render Blueprint automatically sets `VITE_API_BASE_URL` to the public
+hostname of `codeguard-api` and rebuilds the frontend with it. For deployments
+on other static hosts, set this environment variable in that host's build
+settings:
 
 | Variable | Value |
 | --- | --- |
 | `VITE_API_BASE_URL` | `https://codeguard-api-xxxx.onrender.com` (full URL, no trailing slash) |
 
-After changing it, run **codeguard-web → Manual Deploy → Clear build cache &
-deploy** — Vite bakes the value into the bundle at build time.
+Vite bakes this value into the bundle at build time. Production builds now
+fail with a clear error if it is missing, rather than silently targeting
+`127.0.0.1`.
 
 ### Step 4 — verify
 

@@ -112,10 +112,10 @@ services:
         source: /*
         destination: /index.html
     envVars:
-      # Full public URL of the API, WITHOUT a trailing slash, e.g.
-      #   https://codeguard-api-abc123.onrender.com
-      # Set this in the Render dashboard right after the blueprint is applied
-      # (the hostname only exists once the API service has been created), then
-      # trigger "Manual Deploy → Clear build cache & deploy" on this site.
+      # Use the API service's public hostname; the frontend normalizes it to
+      # HTTPS during startup.
       - key: VITE_API_BASE_URL
-        sync: false
+        fromService:
+          type: web
+          name: codeguard-api
+          property: host
